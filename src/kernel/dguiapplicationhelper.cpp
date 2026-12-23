@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2019 - 2023 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2019 - 2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: LGPL-3.0-or-later
 
@@ -1804,6 +1804,9 @@ bool DGuiApplicationHelper::testAttribute(DGuiApplicationHelper::Attribute attri
     case IsTableEnvironment:
         return QGuiApplicationPrivate::instance()->platformIntegration()->services()->desktopEnvironment().toLower().endsWith("tablet");
     case IsDeepinPlatformTheme:
+        if (qGuiApp->property("_d_hasDeepinPlatformTheme").toBool()) {
+            return true;
+        }
         if (!QGuiApplicationPrivate::platform_name) {
             return false;
         }
